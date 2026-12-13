@@ -15,9 +15,9 @@ int main() {
     while(true) {
         using namespace std;
         cout << "Enter your name: ";
-        cin >> user_login;
+        if(!(cin >> user_login)) break;
         cout << "Enter your password: ";
-        cin >> user_password;
+        if(!(cin >> user_password)) break;
         if(auth(user_login, user_password)) {
             cout << "Access granted, " << user_login << "!" << endl;
             break;
