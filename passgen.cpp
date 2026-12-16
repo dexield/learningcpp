@@ -4,7 +4,7 @@
 #include "include/arg.hpp"
 
 std::string passgen(int length) {
-    std::string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    std::string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789=+!-/";
     std::string password = "";
     std::random_device rd; std::mt19937 gen(rd());
     std::uniform_int_distribution<> dist(0, chars.length() - 1);
@@ -36,7 +36,7 @@ int main(int argc, char* argv[]) {
             std::cout << std::endl;
             return 0;
         } else {
-            std::cout << "Encorrect line. Exit." << std::endl; 
+            std::cerr << "Invalid line. Exit." << std::endl; 
             return 1;
         }
     }
