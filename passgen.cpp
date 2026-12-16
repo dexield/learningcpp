@@ -36,10 +36,11 @@ int main(int argc, char* argv[]) {
             std::cout << std::endl;
             return 0;
         } else {
+            std::cout << "Encorrect line. Exit." << std::endl; 
             return 1;
         }
     }
-    if (len < 4 || len > 64) { std::cerr << "Invalid length\n"; return 1; }
+    if (len < 4 || len > 64) { std::cerr << "Invalid length. Exit.\n"; return 1; }
     std::cout << "Password: " << passgen(len) << std::endl; 
     return 0;
 }
