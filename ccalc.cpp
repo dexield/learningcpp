@@ -1,13 +1,7 @@
 #include <iostream>
 #include <limits>
 #include <string>
-
-void help() {
-    std::cout << "Usage: calc [OPTION]\n"
-              << "Lightweight CLI calculator by dexield.\n\n"
-              << "Options:\n"
-              << "  -h, --help    Show this help message and exit\n\n";
-}
+#include "include/arg.hpp"
 
 int calc() {
     char option;
@@ -23,6 +17,8 @@ int calc() {
             return 1;
         }
     }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
     std::cout << "Enter second number: ";
     if(!(std::cin >> b)) {
         if(std::cin.eof()) {
@@ -33,6 +29,7 @@ int calc() {
             return 1;
         }
     }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
     while (true) {
         std::cout << "Enter action (+, -, /, *): ";
@@ -75,16 +72,20 @@ int calc() {
     }
 }
 
+void help() {
+    std::cout << "Usage: calc [OPTION]\n"
+              << "Lightweight CLI calculator by dexield.\n\n"
+              << "Options:\n"
+              << "  -h, --help       Show this help message and exit\n"
+              << "  -v, --version    Show version information and exit\n";
+}
+
+void version() {
+    std::cout << "1.6\n"
+              << "by dexield\n";
+}
+
 int main(int argc, char* argv[]) {
-    if(argc > 1) {
-        std::string arg = argv[1];
-        if(arg == "--help" || arg == "-h") {
-            help();
-            return 0;
-        } else {
-            std::cerr << "Unknown option: " << arg << std::endl;
-            return 1;
-        }
-    }
+    carg(argc, argv, help, version);
     return calc();
 }
