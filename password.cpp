@@ -14,8 +14,7 @@ int auth() {
     std::string user_login;
     std::string user_password;
     while (true) {
-        using namespace std;
-        cout << "Enter your name: ";
+        std::cout << "Enter your name: ";
         if (!(std::cin >> user_login)) {
             if (std::cin.eof()) {
                 std::cout << std::endl;
@@ -25,7 +24,7 @@ int auth() {
                 return 1;
             }
         }
-        cout << "Enter your password: ";
+        std::cout << "Enter your password: ";
         if (!(std::cin >> user_password)) {
             if (std::cin.eof()) {
                 std::cout << std::endl;
@@ -36,10 +35,10 @@ int auth() {
             }
         }
         if (check(user_login, user_password)) {
-            cout << "Access granted, " << user_login << "!" << endl;
+            std::cout << "Access granted, " << user_login << "!" << std::endl;
             break;
         } else {
-            cout << "Access denied!" << endl;
+            std::cout << "Access denied!" << std::endl;
         }
     }
     return 0;

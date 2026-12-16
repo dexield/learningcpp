@@ -2,15 +2,13 @@
 #include "include/arg.hpp"
 
 double calculate_discount(double price, int percent) {
-    using namespace std;
     double result = price - (price * percent / 100.0);
     return result;
 }
 
 int conv() {
     double price; int percent;
-    using namespace std;
-    cout << "Enter price: ";
+    std::cout << "Enter price: ";
     if(!(std::cin >> price)) {
         if(std::cin.eof()) {
             std::cout << std::endl;
@@ -20,7 +18,7 @@ int conv() {
             return 1;
         }
     }
-    cout << "Enter discount: ";
+    std::cout << "Enter discount: ";
     if(!(std::cin >> percent)) {
         if(std::cin.eof()) {
             std::cout << std::endl;
@@ -30,7 +28,7 @@ int conv() {
             return 1;
         }
     }
-    cout << "Price with discount: " << calculate_discount(price, percent) << endl;
+    std::cout << "Price with discount: " << calculate_discount(price, percent) << std::endl;
     return 0;
 }
 
