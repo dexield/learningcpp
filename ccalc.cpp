@@ -14,13 +14,37 @@ int calc() {
     int a, b;
 
     std::cout << "Enter first number: ";
-    std::cin >> a;
+    if(!(std::cin >> a)) {
+        if(std::cin.eof()) {
+            std::cout << std::endl;
+            return 0;
+        } else {
+            std::cerr << "Invalid input: expected a number." << std::endl;
+            return 1;
+        }
+    }
     std::cout << "Enter second number: ";
-    std::cin >> b;
+    if(!(std::cin >> b)) {
+        if(std::cin.eof()) {
+            std::cout << std::endl;
+            return 0;
+        } else {
+            std::cerr << "Invalid input: expected a number." << std::endl;
+            return 1;
+        }
+    }
 
     while (true) {
         std::cout << "Enter action (+, -, /, *): ";
-        std::cin >> option;
+        if(!(std::cin >> option)) {
+            if(std::cin.eof()) {
+                std::cout << std::endl;
+                return 0;
+            } else {
+                std::cerr << "Invalid input: expected an action." << std::endl;
+                return 1;
+            }
+        }
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
         switch (option) {
