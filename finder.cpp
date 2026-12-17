@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
     std::string path;
     std::cout << "Enter path: ";
     std::getline(std::cin, path);
-    for (const auto& entry : std::filesystem::directory_iterator(path)) {
+    for (const auto& entry : std::filesystem::recursive_directory_iterator(path)) {
         if(entry.is_regular_file()) {
             cinfo info;
             info.path = entry.path().string();
