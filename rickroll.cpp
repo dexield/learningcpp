@@ -18,6 +18,8 @@ int main(int argc, char* argv[]) {
         std::cout << "\033]8;;https://youtu.be/dQw4w9WgXcQ\033\\Idi sosi sosku.\033]8;;\033\\ Baby " << name << ")" << std::endl;
     } else if(years == 3) {
         std::cout << "\033]8;;https://youtu.be/dQw4w9WgXcQ\033\\Idi pokuri i prihodi cherez god.\033]8;;\033\\ Baby " << name << ")" << std::endl;
+    } else if(years > 35) {
+        std::cout << "\033]8;;https://youtu.be/dQw4w9WgXcQ\033\\Ti clishkom star. Uvi.\033]8;;\033\\ Starik " << name << "(" << std::endl;
     } else {
         std::cout << "\033]8;;https://youtu.be/dQw4w9WgXcQ\033\\Vzyal i poshel codit na velikom c++.\033]8;;\033\\ NeBaby " << name << ")" << std::endl;
     }
