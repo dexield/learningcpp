@@ -8,7 +8,8 @@ void help() {
               << "Lightweight CLI statistics calculator by dexield.\n\n"
               << "Options:\n"
               << "  -h, --help       Show this help message and exit\n"
-              << "  -v, --version    Show version information and exit\n";
+              << "  -v, --version    Show version information and exit\n"
+              << "  -l, --license    Show license and exit\n";
 }
 
 void version() {
