@@ -7,7 +7,7 @@ inline void ceof() {
         std::cout << std::endl;
         std::exit(0);
     } else {
-        std::cerr << "Invalid input. Exit." << std::endl;
+        std::cerr << "Invalid input. Crashing." << std::endl;
         std::exit(1);
     }
 }
