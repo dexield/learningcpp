@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <windows.h>
 #include "include/arg.hpp"
 #include "include/eof.hpp"
 
@@ -24,6 +25,8 @@ void version() {
 }
 
 int main(int argc, char *argv[]) {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
     carg(argc, argv, help, version);
     std::vector<items> pch;
     int swt = 0; items pchl;

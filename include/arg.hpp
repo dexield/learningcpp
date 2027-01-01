@@ -23,8 +23,7 @@ THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPL
 )" << std::endl;
 }
 
-
-inline void carg(int argc, char *argv[], void (*hhelp)(), void(*hversion)() = nullptr) {
+inline void carg(int argc, char *argv[], void (*hhelp)(), void (*hversion)() = nullptr) {
     if(argc > 1) {
         std::string arg = argv[1];
         if(arg == "--help" || arg == "-h") {
